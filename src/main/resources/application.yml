@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: hms
+  datasource:
+    url: jdbc:postgresql://localhost:5432/hms_db
+    username: postgres
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
