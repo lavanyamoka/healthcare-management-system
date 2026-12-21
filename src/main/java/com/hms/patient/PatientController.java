@@ -1,9 +1,9 @@
 package com.hms.patient;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/v1/patients")
@@ -16,22 +16,22 @@ public class PatientController {
     }
 
     @PostMapping
-    public Patient addPatient(@RequestBody Patient patient){
-         return patientService.create(patient);
+    public PatientResponse addPatient(@Valid @RequestBody PatientRequest request){
+         return patientService.create(request);
     }
 
     @GetMapping
-    public List<Patient> getPatients(){
+    public List<PatientResponse> getPatients(){
         return patientService.getAll();
     }
 
     @GetMapping("/{id}")
-    public Patient patientByID(@PathVariable Long id){
+    public PatientResponse patientByID(@PathVariable Long id){
         return patientService.getByID(id);
     }
 
     @PutMapping("/{id}")
-    public Patient updatePatient(@PathVariable Long id, @RequestBody Patient patient){
+    public PatientResponse updatePatient(@PathVariable Long id, @RequestBody PatientRequest patient){
         return patientService.update(id, patient);
     }
 

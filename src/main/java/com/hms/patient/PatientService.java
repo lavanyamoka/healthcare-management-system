@@ -14,26 +14,53 @@ public class PatientService {
         this.patientRepository = patientRepository;
     }
 
-    public Patient create(Patient patient){
-        return patientRepository.save(patient);
+    public PatientResponse create(PatientRequest request) {
+        Patient patient = new Patient();
+        patient.setName(request.getName());
+        patient.setAge(request.getAge());
+        patient.setEmail(request.getEmail());
+        patient.setPhoneNumber(request.getPhoneNumber());
+
+        Patient saved = patientRepository.save(patient);
+        return toResponse(saved);
     }
 
-    public List<Patient> getAll(){
-        return patientRepository.findAll();
-    }
-
-    public Patient getByID(Long id){
+    private Patient findPatient(Long id) {
         return patientRepository.findById(id)
                 .orElseThrow(() -> new PatientNotFoundException(id));
     }
 
-    public Patient update(Long id, Patient patient) {
-        Patient existing = getByID(id);          // has the id
+    private PatientResponse toResponse(Patient patient) {
+        PatientResponse response = new PatientResponse();
+
+        response.setId(patient.getId());
+        response.setName(patient.getName());
+        response.setAge(patient.getAge());
+        response.setEmail(patient.getEmail());
+        response.setPhoneNumber(patient.getPhoneNumber());
+        return response;
+    }
+
+    public List<PatientResponse> getAll(){
+        return patientRepository.findAll().stream()
+                .map(this::toResponse).toList();
+    }
+
+    public PatientResponse getByID(Long id){
+        Patient patient = patientRepository.findById(id)
+                .orElseThrow(() -> new PatientNotFoundException(id));
+
+        return toResponse(patient);
+    }
+
+    public PatientResponse update(Long id, PatientRequest patient) {
+        Patient existing = findPatient(id);          // has the id
         existing.setName(patient.getName());
         existing.setAge(patient.getAge());
         existing.setEmail(patient.getEmail());
         existing.setPhoneNumber(patient.getPhoneNumber());
-        return patientRepository.save(existing); // id exists → UPDATE
+        Patient patient1 = patientRepository.save(existing); // id exists → UPDATE
+        return toResponse(patient1);
     }
 
     public void deleteByID(Long id){
