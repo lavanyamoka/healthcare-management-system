@@ -30,6 +30,10 @@ public class PatientService {
                 .orElseThrow(() -> new PatientNotFoundException(id));
     }
 
+    public PatientResponse getByID(Long id){
+        return toResponse(findPatient(id));
+    }
+
     private PatientResponse toResponse(Patient patient) {
         PatientResponse response = new PatientResponse();
 
@@ -46,13 +50,6 @@ public class PatientService {
                 .map(this::toResponse).toList();
     }
 
-    public PatientResponse getByID(Long id){
-        Patient patient = patientRepository.findById(id)
-                .orElseThrow(() -> new PatientNotFoundException(id));
-
-        return toResponse(patient);
-    }
-
     public PatientResponse update(Long id, PatientRequest patient) {
         Patient existing = findPatient(id);          // has the id
         existing.setName(patient.getName());
@@ -63,7 +60,8 @@ public class PatientService {
         return toResponse(patient1);
     }
 
-    public void deleteByID(Long id){
-        patientRepository.deleteById(id);
+    public void deleteByID(Long id) {
+        Patient patient = findPatient(id);
+        patientRepository.delete(patient);
     }
 }

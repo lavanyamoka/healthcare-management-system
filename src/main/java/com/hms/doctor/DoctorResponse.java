@@ -1,0 +1,17 @@
+package com.hms.doctor;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class DoctorResponse {
+
+    private Long id;
+    private String name;
+    private String specialization;
+    private String email;
+    private String phoneNumber;
+
+
+}

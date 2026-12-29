@@ -31,7 +31,7 @@ public class PatientController {
     }
 
     @PutMapping("/{id}")
-    public PatientResponse updatePatient(@PathVariable Long id, @RequestBody PatientRequest patient){
+    public PatientResponse updatePatient(@PathVariable Long id,@Valid @RequestBody PatientRequest patient){
         return patientService.update(id, patient);
     }
 

@@ -1,5 +1,6 @@
 package com.hms.common;
 
+import com.hms.doctor.DoctorNotFoundException;
 import com.hms.patient.PatientNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +16,12 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(PatientNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(PatientNotFoundException ex) {
+        ErrorResponse error = new ErrorResponse(404, ex.getMessage(), LocalDateTime.now());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(DoctorNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNotFound(DoctorNotFoundException ex) {
         ErrorResponse error = new ErrorResponse(404, ex.getMessage(), LocalDateTime.now());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
